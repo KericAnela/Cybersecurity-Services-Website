@@ -12,5 +12,8 @@ class Config
         $value = getenv($name);
         return ($value !== false && trim($value) !== '') ? $value : $default;
     }
+
+    public static function JWT_SECRET()     { return self::get_env('JWT_SECRET', 'change-me-to-a-long-random-string-of-at-least-32-characters'); }
+    public static function JWT_EXPIRATION() { return self::get_env('JWT_EXPIRATION', 60 * 60 * 24); }
 }
 ?>

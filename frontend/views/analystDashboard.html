@@ -3,7 +3,6 @@
     <div class="row gx-4 gx-lg-5 mb-4">
         <div class="col-lg-8">
             <h1 class="font-weight-light">SOC Incident Queue</h1>
-            <p class="lead text-muted">Real-time triage and threat investigation workspace.</p>
         </div>
     </div>
 
@@ -75,3 +74,61 @@
         </div>
     </div>
 </div>
+
+<!-- NIST NVD Vulnerability Lookup -->
+    <div class="row gx-4 gx-lg-5">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                            <h4 class="card-title h5 mb-0">NIST NVD Vulnerability Lookup</h4>
+                            <small class="text-muted">Correlate alerts or software with CVE records</small>
+                        </div>
+                        <span class="badge bg-light text-dark border" id="nvdStatusBadge">Ready</span>
+                    </div>
+
+                    <form class="row g-2 mb-3" id="nvdSearchForm">
+                        <div class="col-md-5">
+                            <input type="text" class="form-control form-control-sm" id="nvdQueryInput"
+                                   placeholder="Keyword or CVE ID (e.g., openssl, CVE-2021-44228)">
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select form-select-sm" id="nvdSeveritySelect">
+                                <option value="">All Severities</option>
+                                <option value="CRITICAL">Critical</option>
+                                <option value="HIGH">High</option>
+                                <option value="MEDIUM">Medium</option>
+                                <option value="LOW">Low</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 d-grid d-md-flex gap-2">
+                            <button type="submit" class="btn btn-sm btn-primary flex-grow-1">Search NVD</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" id="nvdClearBtn">Clear</button>
+                        </div>
+                    </form>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>CVE ID</th>
+                                    <th>Published</th>
+                                    <th>Severity</th>
+                                    <th>Summary</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="nvdResultsBody">
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-3">
+                                        Enter a CVE ID or software keyword to query NVD.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

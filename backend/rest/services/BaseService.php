@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../../utils/exceptions.php';
 require_once __DIR__ . '/../../utils/Validator.php';
+require_once __DIR__ . '/../../utils/Roles.php';
 
 /**
  * VERSION 3 (FINAL) – BaseService: common business logic for every entity.
@@ -63,6 +64,20 @@ class BaseService
      */
     protected function validate($entity, $id = null)
     {
+    }
+
+    /**
+     * Ownership rule: admins may change everything, students only their OWN entities
+     * (an entity is "own" when its user_id is the id of the logged-in user).
+     */
+    protected function check_owner($entity, $current_user)
+    {
+        if ($current_user === null || $current_user['role'] === Roles::ADMIN) {
+            return;
+        }
+        if ((int) $entity['user_id'] !== (int) $current_user['id']) {
+            throw new ForbiddenException("You can only access your own " . strtolower($this->entity_name) . "s.");
+        }
     }
 
     /** Turn empty strings into NULL for optional columns ("" is not a valid year or date). */
